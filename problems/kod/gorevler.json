@@ -1,0 +1,86 @@
+[
+  {
+    "id": "roma",
+    "zorluk": "kolay",
+    "istem": "Python'da `int_to_roman(n: int) -> str` fonksiyonunu yaz: 1–3999 arasındaki tamsayıyı Roma rakamına çevirsin (çıkarma kuralıyla: 4=IV, 9=IX, 40=XL ...). Aralık dışı için ValueError fırlatsın. Yalnızca kodu ver.",
+    "test": "for n, r in [(1,'I'),(4,'IV'),(9,'IX'),(14,'XIV'),(40,'XL'),(90,'XC'),(400,'CD'),(1994,'MCMXCIV'),(3999,'MMMCMXCIX')]:\n    assert int_to_roman(n) == r, (n, int_to_roman(n))\nfor bad in (0, 4000, -5):\n    try:\n        int_to_roman(bad); raise AssertionError('ValueError bekleniyordu')\n    except ValueError:\n        pass"
+  },
+  {
+    "id": "lru",
+    "zorluk": "orta",
+    "istem": "Python'da `LRUCache(capacity)` sınıfını yaz: `get(key)` değeri ya da -1 döndürsün, `put(key, value)` eklesin/güncellesin; kapasite dolunca en uzun süredir kullanılmayanı atsın. İki işlem de O(1) olsun. Yalnızca kodu ver.",
+    "test": "c = LRUCache(2); c.put(1, 1); c.put(2, 2); assert c.get(1) == 1; c.put(3, 3); assert c.get(2) == -1\nc.put(4, 4); assert c.get(1) == -1; assert c.get(3) == 3; assert c.get(4) == 4\nc = LRUCache(1); c.put(1, 1); c.put(1, 5); assert c.get(1) == 5; c.put(2, 2); assert c.get(1) == -1; assert c.get(2) == 2\nc = LRUCache(2); c.put(1, 1); c.put(2, 2); c.put(1, 10); c.put(3, 3); assert c.get(2) == -1 and c.get(1) == 10"
+  },
+  {
+    "id": "araliklar",
+    "zorluk": "kolay",
+    "istem": "Python'da `merge_intervals(iv: list[list[int]]) -> list[list[int]]` yaz: çakışan ve uç uca değen aralıkları birleştirip başlangıca göre sıralı döndürsün. Yalnızca kodu ver.",
+    "test": "assert merge_intervals([[1,3],[2,6],[8,10],[15,18]]) == [[1,6],[8,10],[15,18]]\nassert merge_intervals([[1,4],[4,5]]) == [[1,5]]\nassert merge_intervals([]) == []\nassert merge_intervals([[5,7],[1,2]]) == [[1,2],[5,7]]\nassert merge_intervals([[1,10],[2,3],[4,5]]) == [[1,10]]"
+  },
+  {
+    "id": "ifade",
+    "zorluk": "zor",
+    "istem": "Python'da `evaluate(s: str) -> int` yaz: + - * / (sıfıra doğru kesen tamsayı bölmesi), parantez, boşluk ve tekli eksi içeren tamsayı ifadesini hesaplasın. eval() kullanma. Yalnızca kodu ver.",
+    "test": "assert evaluate('1 + 2 * 3') == 7\nassert evaluate('(1+2)*3') == 9\nassert evaluate('-(2+3)*2') == -10\nassert evaluate('7/-2') == -3\nassert evaluate(' 14 - 3*(2 - 5) ') == 23\nassert evaluate('2*-(-3)') == 6\nassert evaluate('100/7/2') == 7\nassert evaluate('1-2-3') == -4"
+  },
+  {
+    "id": "topo",
+    "zorluk": "orta",
+    "istem": "Python'da `topo_sort(n: int, edges: list[tuple[int, int]]) -> list[int]` yaz: 0..n-1 düğümleri için (a, b) kenarı 'a, b'den önce gelir' demek. Geçerli sıralamalar içinden sözlük sırasına göre en küçüğünü döndürsün; döngü varsa ValueError fırlatsın. Yalnızca kodu ver.",
+    "test": "assert topo_sort(4, [(0,1),(0,2),(1,3),(2,3)]) == [0,1,2,3]\nassert topo_sort(3, [(2,0),(1,0)]) == [1,2,0]\nassert topo_sort(0, []) == []\nassert topo_sort(5, [(4,0),(3,1)]) == [2,3,1,4,0]\ntry:\n    topo_sort(3, [(0,1),(1,2),(2,0)]); raise AssertionError('ValueError bekleniyordu')\nexcept ValueError:\n    pass"
+  },
+  {
+    "id": "yol",
+    "zorluk": "orta",
+    "istem": "Python'da `shortest_path(graph: dict[str, list[tuple[str, int]]], start: str, goal: str) -> tuple[int, list[str]]` yaz: yönlü, negatif olmayan ağırlıklı grafikte en kısa yolun uzunluğunu ve düğüm listesini döndürsün. Ulaşılamıyorsa (-1, []) döndürsün. Bazı düğümler yalnızca komşu olarak geçebilir, anahtar olarak bulunmayabilir. Yalnızca kodu ver.",
+    "test": "g = {'A': [('B', 4), ('C', 1)], 'C': [('B', 2), ('D', 7)], 'B': [('D', 1)], 'D': []}\nassert shortest_path(g, 'A', 'D') == (4, ['A', 'C', 'B', 'D'])\nassert shortest_path(g, 'A', 'A') == (0, ['A'])\nassert shortest_path(g, 'D', 'A') == (-1, [])\nassert shortest_path({'A': [('E', 2)]}, 'A', 'E') == (2, ['A', 'E'])\nassert shortest_path({'A': [('E', 2)]}, 'E', 'A') == (-1, [])"
+  },
+  {
+    "id": "lcs",
+    "zorluk": "orta",
+    "istem": "Python'da `lcs(a: str, b: str) -> str` yaz: iki dizginin en uzun ortak alt dizisini (ardışık olması gerekmeyen) döndürsün. Birden fazla varsa herhangi biri olabilir. Yalnızca kodu ver.",
+    "test": "def _alt(x, s):\n    it = iter(s); return all(ch in it for ch in x)\nfor a, b, n in [('ABCBDAB', 'BDCABA', 4), ('AGGTAB', 'GXTXAYB', 4), ('', 'abc', 0), ('abc', 'abc', 3), ('abc', 'def', 0), ('kitap', 'katip', 3)]:\n    r = lcs(a, b)\n    assert len(r) == n and _alt(r, a) and _alt(r, b), (a, b, r)\nimport random\nrandom.seed(7)\na = ''.join(random.choice('ab') for _ in range(1500)); b = ''.join(random.choice('ab') for _ in range(1500))\nr = lcs(a, b); assert _alt(r, a) and _alt(r, b) and len(r) > 1000"
+  },
+  {
+    "id": "tr_harf",
+    "zorluk": "kolay",
+    "istem": "Python'da Türkçe kurallarına uyan `tr_upper(s: str) -> str` ve `tr_lower(s: str) -> str` fonksiyonlarını yaz (i↔İ, ı↔I; diğer harfler normal). Yalnızca kodu ver.",
+    "test": "assert tr_upper('istanbul ılık') == 'İSTANBUL ILIK'\nassert tr_lower('İSTANBUL ILIK') == 'istanbul ılık'\nassert tr_upper('çğöşü') == 'ÇĞÖŞÜ'\nassert tr_lower('DİYARBAKIR') == 'diyarbakır'\nassert tr_lower(tr_upper('ılgın iğde')) == 'ılgın iğde'\nassert tr_upper('abc 123') == 'ABC 123'"
+  },
+  {
+    "id": "sure",
+    "zorluk": "orta",
+    "istem": "Python'da `parse_duration(s: str) -> int` yaz: '1d2h30m15s' biçimindeki süreyi saniyeye çevirsin. Birimler d, h, m, s; her biri en çok bir kez ve bu sırayla gelir; sayılar negatif olmayan tamsayıdır; boşluk yoktur. Boş, sırası bozuk, tekrar eden ya da tanınmayan girdi için ValueError fırlatsın. Yalnızca kodu ver.",
+    "test": "for s, n in [('1h30m15s', 5415), ('45m', 2700), ('1d2h', 93600), ('90s', 90), ('0s', 0), ('2d', 172800)]:\n    assert parse_duration(s) == n, (s, parse_duration(s))\nfor bad in ['', '1x', 'h1', '1m1h', '1h1h', '1.5h', '1h 2m', '-1s', '10']:\n    try:\n        parse_duration(bad); raise AssertionError('ValueError bekleniyordu: ' + repr(bad))\n    except ValueError:\n        pass"
+  },
+  {
+    "id": "kayan_max",
+    "zorluk": "orta",
+    "istem": "Python'da `sliding_max(nums: list[int], k: int) -> list[int]` yaz: k uzunluğundaki her pencerenin en büyüğünü döndürsün. k < 1 ya da k > len(nums) ise ValueError fırlatsın. Büyük girdide de hızlı olsun (O(n)). Yalnızca kodu ver.",
+    "test": "assert sliding_max([1,3,-1,-3,5,3,6,7], 3) == [3,3,5,5,6,7]\nassert sliding_max([5], 1) == [5]\nassert sliding_max([1,2,3], 3) == [3]\nfor k in (0, 4):\n    try:\n        sliding_max([1,2,3], k); raise AssertionError('ValueError bekleniyordu')\n    except ValueError:\n        pass\nimport random, time\nrandom.seed(1); big = [random.randint(-10**6, 10**6) for _ in range(300000)]\nt = time.time(); r = sliding_max(big, 150000); assert len(r) == 150001 and r[0] == max(big[:150000]) and r[-1] == max(big[-150000:])\nassert time.time() - t < 5, 'yavaş'"
+  },
+  {
+    "id": "sudoku",
+    "zorluk": "zor",
+    "istem": "Python'da `solve_sudoku(board: list[list[int]]) -> bool` yaz: 9x9 tahtada 0 boş hücredir. Tahtayı yerinde çözüp True döndürsün; verilen rakamlar kurala aykırıysa ya da çözüm yoksa False döndürsün. Yalnızca kodu ver.",
+    "test": "P = ['530070000','600195000','098000060','800060003','400803001','700020006','060000280','000419005','000080079']\nS = ['534678912','672195348','198342567','859761423','426853791','713924856','961537284','287419635','345286179']\nb = [[int(c) for c in r] for r in P]\nassert solve_sudoku(b) is True\nassert b == [[int(c) for c in r] for r in S]\nbad = [[int(c) for c in r] for r in P]; bad[0][2] = 5\nassert solve_sudoku(bad) is False"
+  },
+  {
+    "id": "slug",
+    "zorluk": "kolay",
+    "istem": "Python'da `tr_slug(s: str) -> str` yaz: Türkçe harfleri Latin karşılığına çevirsin (ç→c, ğ→g, ı/İ→i, ö→o, ş→s, ü→u; büyük harfler de), küçük harfe çevirsin, harf ve rakam dışındaki her şeyi tek bir '-' yapsın, baştaki ve sondaki '-' işaretlerini silsin. Yalnızca kodu ver.",
+    "test": "assert tr_slug('Çalışkan Öğrenci İçin') == 'caliskan-ogrenci-icin'\nassert tr_slug('  Merhaba, Dünya!! 2026 ') == 'merhaba-dunya-2026'\nassert tr_slug('IŞIK ışık') == 'isik-isik'\nassert tr_slug('---') == ''\nassert tr_slug('Ağrı Dağı/Iğdır') == 'agri-dagi-igdir'"
+  },
+  {
+    "id": "kova",
+    "zorluk": "orta",
+    "istem": "Python'da `TokenBucket(capacity: int, rate: float, now)` sınıfını yaz: `now` saniye döndüren bir fonksiyondur (test için sahte saat verilir). Kova başta doludur, saniyede `rate` jeton dolar, kapasiteyi aşamaz. `allow(cost=1) -> bool` yeterli jeton varsa düşüp True, yoksa hiçbir şey düşmeden False döndürsün. Yalnızca kodu ver.",
+    "test": "t = [0.0]\nb = TokenBucket(2, 1.0, lambda: t[0])\nassert b.allow() and b.allow() and not b.allow()\nt[0] = 0.5; assert not b.allow()\nt[0] = 1.0; assert b.allow(); assert not b.allow()\nt[0] = 10.0; assert b.allow() and b.allow() and not b.allow()\nassert not b.allow(3)\nt[0] = 20.0; assert not b.allow(3); assert b.allow(2)"
+  },
+  {
+    "id": "tamamla",
+    "zorluk": "orta",
+    "istem": "Python'da `Autocomplete` sınıfını yaz: `add(word: str, weight: int = 1)` kelimeyi ekler (aynı kelime yeniden eklenirse ağırlıklar toplanır); `top(prefix: str, k: int) -> list[str]` bu önekle başlayan kelimelerden en ağır k tanesini, ağırlığa göre azalan, eşitlikte alfabetik sırayla döndürür. Yalnızca kodu ver.",
+    "test": "a = Autocomplete()\nfor w, n in [('araba', 5), ('ara', 3), ('arama', 5), ('armut', 1), ('elma', 9), ('ara', 3)]:\n    a.add(w, n)\nassert a.top('ar', 3) == ['ara', 'araba', 'arama']\nassert a.top('ara', 10) == ['ara', 'araba', 'arama']\nassert a.top('e', 1) == ['elma']\nassert a.top('z', 5) == []\nassert a.top('', 2) == ['elma', 'ara']\nb = Autocomplete(); b.add('x'); b.add('x'); b.add('y', 2); assert b.top('', 2) == ['x', 'y']"
+  }
+]

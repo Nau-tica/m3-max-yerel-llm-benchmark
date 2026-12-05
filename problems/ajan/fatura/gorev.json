@@ -1,0 +1,1 @@
+{"id": "fatura", "tur": "özellik ekleme", "istem": "`fatura.py` içindeki `fatura_ozeti` fonksiyonu henüz yazılmamış. Belgedeki tanıma göre yaz; testler `test_fatura.py` içinde. Testleri değiştirme. Bitince testleri çalıştırıp yeşil olduğunu doğrula."}

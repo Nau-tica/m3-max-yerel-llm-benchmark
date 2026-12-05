@@ -1,0 +1,1 @@
+{"id": "rapor", "tur": "iki dosyalı hata", "istem": "Satış raporu yanlış çıkıyor ve `python3 -m unittest` kırmızı. Depoyu incele, kök nedeni düzelt; testleri değiştirme. Bitince testleri çalıştırıp yeşil olduğunu doğrula."}

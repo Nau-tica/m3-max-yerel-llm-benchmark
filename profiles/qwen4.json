@@ -1,0 +1,23 @@
+{
+  "_aciklama": "Qwen4-35B-A3B için örnekleme profilleri. Her istekte gönderilir; sunucu ayarını değiştirmez. reasoning_effort: Qwen4 yalnız off / low / high / xhigh kabul eder.",
+  "profiller": {
+    "dusunme-yuksek": {
+      "aciklama": "Qwen'in düşünme modu önerisi (temp 1.0) + 16K düşünme üst sınırı. Kilo'daki varsayılanımız.",
+      "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0,
+      "presence_penalty": 0.0, "repetition_penalty": 1.0,
+      "reasoning_effort": "high", "thinking_budget": 16384, "max_tokens": 32768
+    },
+    "dusunme-dusuk": {
+      "aciklama": "Aynı örnekleme, düşünme seviyesi low.",
+      "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0,
+      "presence_penalty": 0.0, "repetition_penalty": 1.0,
+      "reasoning_effort": "low", "thinking_budget": 16384, "max_tokens": 32768
+    },
+    "dusunme-kapali-0.2": {
+      "aciklama": "Düşünme kapalı, temp 0.2 + tekrar cezaları. mahirfatih/omlx-m1-max-benchmark deposundaki qwen4-mtp profilinin örnekleme değerleri.",
+      "temperature": 0.2, "top_p": 0.95, "top_k": 20, "min_p": 0.05,
+      "presence_penalty": 0.3, "repetition_penalty": 1.1,
+      "reasoning_effort": "off", "max_tokens": 8192
+    }
+  }
+}
