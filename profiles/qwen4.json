@@ -14,7 +14,7 @@
       "reasoning_effort": "low", "thinking_budget": 16384, "max_tokens": 32768
     },
     "dusunme-kapali-0.2": {
-      "aciklama": "Düşünme kapalı, temp 0.2 + tekrar cezaları. mahirfatih/omlx-m1-max-benchmark deposundaki qwen4-mtp profilinin örnekleme değerleri.",
+      "aciklama": "Düşünme kapalı, temp 0.2 + tekrar cezaları.",
       "temperature": 0.2, "top_p": 0.95, "top_k": 20, "min_p": 0.05,
       "presence_penalty": 0.3, "repetition_penalty": 1.1,
       "reasoning_effort": "off", "max_tokens": 8192

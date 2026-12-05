@@ -82,11 +82,6 @@ docs/                     sonuçlar ve eski notlar
 - Örneklemeli (sıcaklık > 0) koşularda sonuç turdan tura değişir; bu yüzden tekrar sayısı ve
   görev başına sonuç ayrıca verilir.
 
-## Teşekkür
-
-Yaklaşım, [mahirfatih/omlx-m1-max-benchmark](https://github.com/mahirfatih/omlx-m1-max-benchmark)
-çalışmasından esinlenmiştir (M1 Max 64 GB, oMLX). `dusunme-kapali-0.2` profili onun Qwen4 ayarlarını
-128 GB'de karşılaştırmak için alınmıştır. Görevler ve testler bu depo için özgün yazılmıştır.
 
 ## Lisans
 

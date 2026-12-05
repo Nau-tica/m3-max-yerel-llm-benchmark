@@ -56,11 +56,6 @@ One machine, one person. Coding tasks are short and self-contained, agent tasks 
 useful for comparison, not a substitute for behaviour on large real projects. Sampled runs (temperature > 0)
 vary between rounds, so repetitions and per-task results are reported.
 
-## Credits
-
-Inspired by [mahirfatih/omlx-m1-max-benchmark](https://github.com/mahirfatih/omlx-m1-max-benchmark)
-(M1 Max 64 GB, oMLX); the `dusunme-kapali-0.2` profile reuses its Qwen4 sampling values for comparison.
-Tasks and tests here are original.
 
 ## License
 
