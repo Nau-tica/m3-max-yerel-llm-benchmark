@@ -396,7 +396,7 @@ def main():
     ist = Istemci(a.url, a.model, anahtar, profil)
     kos = {"sema": 1, "model": a.model, "kaynak": a.kaynak, "nicemleme": a.nicemleme,
            "profil_adi": a.profil, "profil": profil, "sunucu": omlx_surumu(), "sistem": sistem_bilgisi(),
-           "yuk_baslangic": bas_yuk, "zorlandi": a.zorla, "takimlar": {}}
+           "yuk_baslangic": bas_yuk, "zorlandi": a.zorla, "uzun_benzersiz_onek": True, "takimlar": {}}
     kaydet_ilerleme(f"başladı: {a.model} / {a.profil} / {','.join(takimlar)}")
     t0 = time.time()
     for t in takimlar:
