@@ -25,6 +25,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -333,7 +334,8 @@ def takim_uzun(ist, boyutlar=(16000, 64000, 128000)):
     for hedef in boyutlar:
         n = hedef // 33  # bir fonksiyon ~33 token (Qwen4 tokenizer'ında ölçüldü)
         rnd = random.Random(hedef); igne = rnd.randrange(n // 4, n - n // 4)
-        govde = "".join(f"def fonksiyon_{i}(x):\n    # adım {i}\n    return x * {i} + {i % 7}\n\n" for i in range(n))
+        # Her istek benzersiz başlasın: sunucunun önek önbelleği (prefix cache) işleme hızını şişirmesin.
+        govde = f"# oturum {uuid.uuid4().hex}\n\n" + "".join(f"def fonksiyon_{i}(x):\n    # adım {i}\n    return x * {i} + {i % 7}\n\n" for i in range(n))
         soru = f"\nWhich function returns x*{igne}+{igne % 7}? Answer with just the function name."
         r = ist.sohbet([{"role": "user", "content": govde + soru}], max_tokens=4096)
         dogru = f"fonksiyon_{igne}" in r["icerik"] and not re.search(rf"fonksiyon_(?!{igne}\b)\d+", r["icerik"])
