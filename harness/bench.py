@@ -148,6 +148,14 @@ def kod_cikar(metin):
     return max(bloklar, key=len) if bloklar else (metin or "")
 
 
+def yollari_gizle(metin):
+    """Koşu dosyasına makineye özgü yol girmesin (geçici klasör, ev dizini)."""
+    gecici = tempfile.gettempdir().rstrip("/")
+    for yol in sorted({gecici, os.path.realpath(gecici)}, key=len, reverse=True):
+        metin = re.sub(re.escape(yol) + r"/[^/\\\"\s]+", "<gecici>", metin)
+    return metin.replace(str(Path.home()), "~")
+
+
 def python_calistir(kod, klasor, zaman_asimi=60):
     f = Path(klasor) / "calistir.py"
     f.write_text(kod)
@@ -418,7 +426,7 @@ def main():
     kos["yuk_bitis"] = yuk_durumu()
     ad = f"{dt.datetime.now():%Y%m%d-%H%M%S}_{re.sub(r'[^A-Za-z0-9.-]+', '-', a.model)}_{a.profil}.json"
     (ROOT / "runs").mkdir(exist_ok=True)
-    (ROOT / "runs" / ad).write_text(json.dumps(kos, ensure_ascii=False, indent=1))
+    (ROOT / "runs" / ad).write_text(yollari_gizle(json.dumps(kos, ensure_ascii=False, indent=1)))
     kaydet_ilerleme(f"bitti ({kos['sure_dk']} dk): runs/{ad}")
 
 
