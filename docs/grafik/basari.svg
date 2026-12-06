@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 186" width="760" height="186" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Başarı / Pass rate">
+<style>.b{fill:#257de0}.t1{fill:#191919}.t2{fill:#666666}.g{stroke:#d9d9d9}@media (prefers-color-scheme: dark){.b{fill:#338ced}.t1{fill:#efefef}.t2{fill:#9c9c9c}.g{stroke:#3a3a3a}}</style>
+<title>Başarı / Pass rate</title>
+<text class="t1" x="0" y="20" font-size="15" font-weight="600">Başarı / Pass rate</text>
+<text class="t2" x="0" y="40" font-size="12">Kod + araç + ajan denemelerinin toplamı · Qwen4-35B-A3B Uncensored oQ6e + MTP</text>
+<line class="g" x1="290.0" y1="52" x2="290.0" y2="164" stroke-width="1"/>
+<text class="t2" x="290.0" y="180" font-size="11" text-anchor="middle">0</text>
+<line class="g" x1="385.0" y1="52" x2="385.0" y2="164" stroke-width="1"/>
+<text class="t2" x="385.0" y="180" font-size="11" text-anchor="middle">25</text>
+<line class="g" x1="480.0" y1="52" x2="480.0" y2="164" stroke-width="1"/>
+<text class="t2" x="480.0" y="180" font-size="11" text-anchor="middle">50</text>
+<line class="g" x1="575.0" y1="52" x2="575.0" y2="164" stroke-width="1"/>
+<text class="t2" x="575.0" y="180" font-size="11" text-anchor="middle">75</text>
+<line class="g" x1="670.0" y1="52" x2="670.0" y2="164" stroke-width="1"/>
+<text class="t2" x="670.0" y="180" font-size="11" text-anchor="middle">100</text>
+<text class="t1" x="280" y="73" font-size="12.5" text-anchor="end">dusunme-kapali-0.2</text>
+<path class="b" d="M290,62 h341.8 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-341.8 z"><title>kod 25/28 · arac 11/12 · ajan 6/6</title></path>
+<text class="t1" x="643.8" y="74" font-size="12.5" font-weight="600">91%</text>
+<text class="t1" x="280" y="107" font-size="12.5" text-anchor="end">dusunme-dusuk</text>
+<path class="b" d="M290,96 h334.2 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-334.2 z"><title>kod 23/28 · arac 12/12 · ajan 6/6</title></path>
+<text class="t1" x="636.2" y="108" font-size="12.5" font-weight="600">89%</text>
+<text class="t1" x="280" y="141" font-size="12.5" text-anchor="end">dusunme-yuksek</text>
+<path class="b" d="M290,130 h349.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-349.4 z"><title>kod 25/28 · arac 12/12 · ajan 6/6</title></path>
+<text class="t1" x="651.4" y="142" font-size="12.5" font-weight="600">93%</text>
+</svg>

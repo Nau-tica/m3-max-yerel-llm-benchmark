@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 186" width="760" height="186" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Üretim hızı / Generation speed">
+<style>.b{fill:#257de0}.t1{fill:#191919}.t2{fill:#666666}.g{stroke:#d9d9d9}@media (prefers-color-scheme: dark){.b{fill:#338ced}.t1{fill:#efefef}.t2{fill:#9c9c9c}.g{stroke:#3a3a3a}}</style>
+<title>Üretim hızı / Generation speed</title>
+<text class="t1" x="0" y="20" font-size="15" font-weight="600">Üretim hızı / Generation speed</text>
+<text class="t2" x="0" y="40" font-size="12">Türkçe istem, 3 tekrarın ortancası · Qwen4-35B-A3B Uncensored oQ6e + MTP</text>
+<line class="g" x1="290.0" y1="52" x2="290.0" y2="164" stroke-width="1"/>
+<text class="t2" x="290.0" y="180" font-size="11" text-anchor="middle">0</text>
+<line class="g" x1="385.0" y1="52" x2="385.0" y2="164" stroke-width="1"/>
+<text class="t2" x="385.0" y="180" font-size="11" text-anchor="middle">25</text>
+<line class="g" x1="480.0" y1="52" x2="480.0" y2="164" stroke-width="1"/>
+<text class="t2" x="480.0" y="180" font-size="11" text-anchor="middle">50</text>
+<line class="g" x1="575.0" y1="52" x2="575.0" y2="164" stroke-width="1"/>
+<text class="t2" x="575.0" y="180" font-size="11" text-anchor="middle">75</text>
+<line class="g" x1="670.0" y1="52" x2="670.0" y2="164" stroke-width="1"/>
+<text class="t2" x="670.0" y="180" font-size="11" text-anchor="middle">100</text>
+<text class="t1" x="280" y="73" font-size="12.5" text-anchor="end">dusunme-kapali-0.2</text>
+<path class="b" d="M290,62 h370.1 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-370.1 z"><title>EN 96.04 / TR 98.45 tok/s</title></path>
+<text class="t1" x="672.1" y="74" font-size="12.5" font-weight="600">98.45 tok/s</text>
+<text class="t1" x="280" y="107" font-size="12.5" text-anchor="end">dusunme-dusuk</text>
+<path class="b" d="M290,96 h211.5 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-211.5 z"><title>EN 58.58 / TR 56.71 tok/s</title></path>
+<text class="t1" x="513.5" y="108" font-size="12.5" font-weight="600">56.71 tok/s</text>
+<text class="t1" x="280" y="141" font-size="12.5" text-anchor="end">dusunme-yuksek</text>
+<path class="b" d="M290,130 h228.2 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-228.2 z"><title>EN 60.45 / TR 61.1 tok/s</title></path>
+<text class="t1" x="530.2" y="142" font-size="12.5" font-weight="600">61.1 tok/s</text>
+</svg>

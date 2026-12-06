@@ -13,4 +13,4 @@ jobs:
       - name: Düzenek sözdizimi
         run: python3 -m py_compile harness/bench.py scripts/rapor.py
       - name: Rapor koşu dosyalarıyla uyumlu mu
-        run: python3 scripts/rapor.py && git diff --exit-code docs/SONUCLAR.md
+        run: python3 scripts/rapor.py && git diff --exit-code docs README.md README.en.md
