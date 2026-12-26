@@ -34,7 +34,23 @@ puan getirmez.
 Tüm koşular, görev başına sonuçlar ve ortam: [docs/SONUCLAR.md](docs/SONUCLAR.md). Bu blok `scripts/rapor.py` ile üretilir.
 <!-- SONUC-SONU -->
 
-> **Yeni deneme notu (26 Aralık 2026):** 365 GB'lık **DeepSeek V4.1 Flash 1214 (2-bit)** modelini aynı Mac'te hibrit SSD düzeniyle **17,54 tok/sn ortalama / 19,54 tok/sn tepe** hıza çıkarma ve canlı `XHigh` ölçümü: [docs/DEEPSEEK-V4.1-FLASH-1214.md](docs/DEEPSEEK-V4.1-FLASH-1214.md).
+## DeepSeek V4.1 Flash 1214 · Hibrit SSD ve Canlı XHigh Denemesi
+
+365,71 GB'lık **DeepSeek V4.1 Flash 1214 Uncensored (2-bit DwarfStar)** modelini aynı **M3 Max 128 GB** makinede ek donanım almadan adım adım hızlandırdık. Ana ağırlıkları içeren ilk **162,96 GB**'ı dahili SSD'ye alıp **188,83 GiB**'lık Engram bölümünü harici 10 Gbps Kingston NVMe'de bırakan hibrit düzenle canlı `XHigh` testinde **17,54 tok/sn ortalama** ve **19,54 tok/sn tepe** hıza ulaştık.
+
+<p><a href="docs/DEEPSEEK-V4.1-FLASH-1214.md"><img src="docs/grafik/deepseek-1214-xhigh.png" alt="DeepSeek V4.1 Flash 1214 Hibrit ve XHigh canlı ölçüm özeti" width="100%"></a></p>
+
+| Aşama | Kurulum | İlk yanıt / Prefill | Üretim hızı |
+|---|---|---:|---:|
+| 1. İlk kurulum | `antirez/ds4`, Qwen4 açık (~35,3 GiB RAM önbelleği) + harici 10 Gbps SSD | ~323–420 sn | **2,51 – 3,02 tok/sn** |
+| 2. Tam RAM | Qwen kapatıldı (~73,5 GiB RAM uzman önbelleği) | ~159–168 sn | **6,57 – 7,94 tok/sn** |
+| 3. Yeni motor | `sf-ds4-1flash` + 86 GiB uzman önbelleği | 2,98–9,10 sn | **8,58 – 10,48 tok/sn** |
+| 4. Hibrit SSD | 163 GB dahili SSD + 189 GB harici Kingston NVMe | 15,14 sn · devamda 2,08–3,27 sn | **17,37 – 19,15 tok/sn** |
+| 5. Canlı `XHigh` | Gerçek ajan + araç çağrısı (`350+` düşünme tokenı) | 5,58 sn girdi · ~25–28 sn ilk metin | **17,54 ort. · 19,54 tepe** |
+
+- **25–28 sn ilk metin neden sürdü?** Girdi 5,58 sn'de işlendi; sunucu beklemedi, model ilk cümleden önce **350+ düşünme tokenını** ~17,5 tok/sn hızla üretti. İlk araç çağrısı 41,63 sn'de geldi, 2. tur 16,48 tok/sn ile devam etti.
+- **Kod kalitesi kıyaslaması (izole 15 birim testi):** 2-bit DeepSeek **15/15**, 6-bit Qwen4-35B **13/15** geçti (8 kısıtlı Türkçe talimatta ikisi de 8/8).
+- **Tam rapor, tablolar ve sınırlar (ısınma düşüşü dahil):** [docs/DEEPSEEK-V4.1-FLASH-1214.md](docs/DEEPSEEK-V4.1-FLASH-1214.md).
 
 ## Neden bu depo?
 
