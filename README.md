@@ -34,6 +34,8 @@ puan getirmez.
 Tüm koşular, görev başına sonuçlar ve ortam: [docs/SONUCLAR.md](docs/SONUCLAR.md). Bu blok `scripts/rapor.py` ile üretilir.
 <!-- SONUC-SONU -->
 
+> **Yeni deneme notu (26 Aralık 2026):** 365 GB'lık **DeepSeek V4.1 Flash 1214 (2-bit)** modelini aynı Mac'te hibrit SSD düzeniyle **17,54 tok/sn ortalama / 19,54 tok/sn tepe** hıza çıkarma ve canlı `XHigh` ölçümü: [docs/DEEPSEEK-V4.1-FLASH-1214.md](docs/DEEPSEEK-V4.1-FLASH-1214.md).
+
 ## Neden bu depo?
 
 Yerel model tavsiyelerinin çoğu tek bir ekran görüntüsüne, tek bir tura ya da "bende hızlı çalışıyor"
