@@ -34,23 +34,24 @@ puan getirmez.
 Tüm koşular, görev başına sonuçlar ve ortam: [docs/SONUCLAR.md](docs/SONUCLAR.md). Bu blok `scripts/rapor.py` ile üretilir.
 <!-- SONUC-SONU -->
 
-## DeepSeek V4.1 Flash 1214 · Hibrit SSD ve Canlı XHigh Denemesi
+## DeepSeek V4.1 Flash 1214 · Hibrit SSD, 256K Bağlam ve Canlı Ölçümler
 
-365,71 GB'lık **DeepSeek V4.1 Flash 1214 Uncensored (2-bit DwarfStar)** modelini aynı **M3 Max 128 GB** makinede ek donanım almadan adım adım hızlandırdık. Ana ağırlıkları içeren ilk **162,96 GB**'ı dahili SSD'ye alıp **188,83 GiB**'lık Engram bölümünü harici 10 Gbps Kingston NVMe'de bırakan hibrit düzenle canlı `XHigh` testinde **17,54 tok/sn ortalama** ve **19,54 tok/sn tepe** hıza ulaştık.
+365,71 GB'lık **DeepSeek V4.1 Flash 1214 Uncensored (2-bit DwarfStar)** modelini aynı **M3 Max 128 GB** makinede ek donanım almadan adım adım optimize ettik. Hibrit SSD düzenine (`163 GB` dahili SSD + `189 GB` harici Kingston NVMe) **256K bağlam penceresi** ve **Yüksek Güç modu** eklendiğinde, 27 Aralık canlı kod ajanı kullanımında **189.757 token (~190K)** bağlama kadar **16,8–18,0 tok/sn ortanca**, **20,21 tok/sn tur ortalaması** ve **21,51 tok/sn tepe** hız elde ettik.
 
-<p><a href="docs/DEEPSEEK-V4.1-FLASH-1214.md"><img src="docs/grafik/deepseek-1214-xhigh.png" alt="DeepSeek V4.1 Flash 1214 Hibrit ve XHigh canlı ölçüm özeti" width="100%"></a></p>
+<p><a href="docs/DEEPSEEK-V4.1-FLASH-1214.md"><img src="docs/grafik/deepseek-1214-256k-canli.png" alt="DeepSeek V4.1 Flash 1214: 190K bağlamda 17-21 token/sn ve Yüksek Güç stres testi" width="100%"></a></p>
 
-| Aşama | Kurulum | İlk yanıt / Prefill | Üretim hızı |
+| Aşama / Ölçüm | Kurulum | İlk yanıt / Prefill | Üretim hızı |
 |---|---|---:|---:|
-| 1. İlk kurulum | `antirez/ds4`, Qwen4 açık (~35,3 GiB RAM önbelleği) + harici 10 Gbps SSD | ~323–420 sn | **2,51 – 3,02 tok/sn** |
-| 2. Tam RAM | Qwen kapatıldı (~73,5 GiB RAM uzman önbelleği) | ~159–168 sn | **6,57 – 7,94 tok/sn** |
+| 1. İlk kurulum | `antirez/ds4`, Qwen4 açık (~35,3 GiB RAM) + harici 10 Gbps SSD | ~323–420 sn | **2,51 – 3,02 tok/sn** |
+| 2. Tam RAM | Qwen kapatıldı (~73,5 GiB uzman önbelleği) | ~159–168 sn | **6,57 – 7,94 tok/sn** |
 | 3. Yeni motor | `sf-ds4-1flash` + 86 GiB uzman önbelleği | 2,98–9,10 sn | **8,58 – 10,48 tok/sn** |
-| 4. Hibrit SSD | 163 GB dahili SSD + 189 GB harici Kingston NVMe | 15,14 sn · devamda 2,08–3,27 sn | **17,37 – 19,15 tok/sn** |
-| 5. Canlı `XHigh` | Gerçek ajan + araç çağrısı (`350+` düşünme tokenı) | 5,58 sn girdi · ~25–28 sn ilk metin | **17,54 ort. · 19,54 tepe** |
+| 4. Hibrit SSD (64K, Otomatik güç) | 163 GB dahili + 189 GB harici Kingston | 15,14 sn · devamda 2,1–3,3 sn | **17,4–19,2** (soğuk) · ~12,3 (sıcak) |
+| 5. **256K + Yüksek Güç (27 Ara canlı)** | `--ctx 262144` · 56 tur · **100.430 token** (`190K` maks. bağlam) | 96K prefill **245,5 t/s** · 99K KV yükleme **96,6 ms** | **17,96 ortanca (100–150K) · 20,21 tur ort. · 21,51 tepe** |
 
-- **25–28 sn ilk metin neden sürdü?** Girdi 5,58 sn'de işlendi; sunucu beklemedi, model ilk cümleden önce **350+ düşünme tokenını** ~17,5 tok/sn hızla üretti. İlk araç çağrısı 41,63 sn'de geldi, 2. tur 16,48 tok/sn ile devam etti.
-- **Kod kalitesi kıyaslaması (izole 15 birim testi):** 2-bit DeepSeek **15/15**, 6-bit Qwen4-35B **13/15** geçti (8 kısıtlı Türkçe talimatta ikisi de 8/8).
-- **Tam rapor, tablolar ve sınırlar (ısınma düşüşü dahil):** [docs/DEEPSEEK-V4.1-FLASH-1214.md](docs/DEEPSEEK-V4.1-FLASH-1214.md).
+- **64K → 256K (4× bağlam) neredeyse bedava:** MLA sıkıştırılmış KV mimarisiyle 262.144 token bağlam belleği toplam **0,95 GiB** (64K'ya göre yalnızca +0,71 GiB; gerçek RSS ~88,6 GiB).
+- **Yüksek Güç modu ısınma düşüşünü bitirdi (17–21 dk stres testi):** GPU saat hızı `875 → 1.124 MHz`, 46K prefill `180,5 → 249,2 tok/sn` (+%38), 46K sıcak üretim `13,15 → 17,48 tok/sn` (+%33), gerçek kodlama görevi `241 → 169 sn` (%30 daha kısa, 2. tur `19,04 tok/sn`).
+- **Darboğaz analizi:** Hibrit düzende RAM uzman isabeti **%98,8**; eksik uzman okuması sürenin yalnızca %5,7'si. Ek USB4 kutu yerine GPU saat hızını korumak asıl sıçramayı verdi.
+- **Tam rapor, bağlam bantları, stres testi ve XHigh kıyaslaması:** [docs/DEEPSEEK-V4.1-FLASH-1214.md](docs/DEEPSEEK-V4.1-FLASH-1214.md).
 
 ## Neden bu depo?
 
